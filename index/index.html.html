@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Nanu 💌</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      background: #fafafa;
+      overflow-x: hidden;
+    }
+    .page {
+      display: none;
+      padding: 50px;
+    }
+    .active {
+      display: block;
+    }
+    .button {
+      padding: 15px 25px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ff4081;
+      color: white;
+      transition: 0.3s;
+    }
+    .button:hover {
+      background: #e91e63;
+    }
+    h1 {
+      font-size: 3em;
+      color: #ff4081;
+      text-shadow: 2px 2px 5px #fff;
+    }
+    p {
+      font-size: 1.2em;
+      color: #444;
+    }
+    .heart {
+      font-size: 3em;
+      color: red;
+      animation: beat 1s infinite;
+    }
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+    img {
+      width: 300px;
+      border-radius: 20px;
+      box-shadow: 0px 0px 15px rgba(0,0,0,0.3);
+      margin: 20px;
+    }
+    .message {
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 20px;
+      box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+      font-size: 1.2em;
+      line-height: 1.8;
+      color: #333;
+    }
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background-color: red;
+      top: -10px;
+      animation: fall 5s linear infinite;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page 1 (Prank Page) -->
+  <div id="page1" class="page active">
+    <h1>Hey Nanu 👀</h1>
+    <p>I made something small for you... but don’t expect too much 😅</p>
+    <button class="button" onclick="showPage2()">Click to See 👉</button>
+  </div>
+
+  <!-- Page 2 (Surprise Page) -->
+  <div id="page2" class="page">
+    <h1>🎂 Surprise! Happy Birthday, Nanu 🎂</h1>
+    <p>You deserve all the happiness, love & yellow roses 🌹✨</p>
+    <div class="heart">❤️</div>
+
+    <!-- Add your own images -->
+    <img src="Nanu.jpg" alt="Nanu's Picture">
+    <img src="rose.jpg" alt="A Yellow Rose">
+
+    <div class="message">
+      <p>Dear Nanu,</p>
+      <p>
+        On this special day, I just want to remind you how much you mean to me.  
+        You’re not only my happiness but also my peace, my smile, and my home.  
+        Every moment with you feels like a gift, and I feel so lucky to walk this journey with you.  
+      </p>
+      <p>
+        I promise to always be there with you in laughter, in struggles, and in every dream you chase.  
+        You make my world brighter than I ever imagined, and I hope this birthday brings you endless joy.  
+      </p>
+      <p>
+        You are my yellow rose 🌹 rare, pure, and forever beautiful.  
+      </p>
+      <p style="font-weight:bold; color:#ff4081; font-size:1.4em;">
+        Happy Birthday, my love. 💖  
+        From your Love ✨
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function showPage2() {
+      document.getElementById('page1').classList.remove('active');
+      document.getElementById('page2').classList.add('active');
+      launchConfetti();
+    }
+
+    // Confetti generator
+    function launchConfetti() {
+      for (let i = 0; i < 100; i++) {
+        let confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        document.body.appendChild(confetti);
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor = randomColor();
+        confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        confetti.style.opacity = Math.random();
+        confetti.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+        setTimeout(() => { confetti.remove(); }, 5000);
+      }
+    }
+
+    function randomColor() {
+      let colors = ["#ff4081", "#ffeb3b", "#4caf50", "#2196f3", "#ff5722"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+  </script>
+
+</body>
+</html>
+
